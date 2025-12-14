@@ -243,7 +243,15 @@ const UIController = {
 class SnakeGame {
     constructor() {
         this.canvas = document.getElementById('game-canvas');
+        if (!this.canvas) {
+            throw new Error('Game canvas not found');
+        }
+        
         this.ctx = this.canvas.getContext('2d');
+        if (!this.ctx) {
+            throw new Error('Could not get canvas context');
+        }
+        
         this.gameState = new GameState();
         this.gameLoop = null;
         this.cleanup = null;
@@ -309,8 +317,7 @@ class SnakeGame {
             this.resetGame();
         }
         
-        this.gameState.paused = false;
-        this.updateUI();
+        this.setGameState({...this.gameState, paused: false});
         this.runGameLoop();
     }
     
@@ -327,7 +334,8 @@ class SnakeGame {
             this.gameLoop = null;
         }
         
-        this.setGameState(new GameState());
+        const newState = new GameState();
+        this.setGameState(newState);
         Renderer.render(this.ctx, this.gameState);
         UIController.updateStatus('Press "Start Game" to begin');
     }
@@ -337,15 +345,25 @@ class SnakeGame {
             clearInterval(this.gameLoop);
         }
         
-        this.gameLoop = setInterval(() => {
-            this.setGameState(this.gameState.moveSnake());
-            Renderer.render(this.ctx, this.gameState);
-            
+        const gameStep = () => {
             if (this.gameState.gameOver || this.gameState.paused) {
                 clearInterval(this.gameLoop);
                 this.gameLoop = null;
+                return;
             }
-        }, this.gameState.speed);
+            
+            const newState = this.gameState.moveSnake();
+            this.setGameState(newState);
+            Renderer.render(this.ctx, this.gameState);
+            
+            // Update interval if speed changed
+            if (newState.speed !== this.gameState.speed) {
+                clearInterval(this.gameLoop);
+                this.gameLoop = setInterval(gameStep, newState.speed);
+            }
+        };
+        
+        this.gameLoop = setInterval(gameStep, this.gameState.speed);
     }
     
     destroy() {
