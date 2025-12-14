@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Snake Game</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="high-score">High Score: <span id="high-score">0</span></div>
+            </div>
+        </header>
+        
+        <main class="game-main">
+            <div class="game-board" id="game-board">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+            </div>
+            
+            <div class="game-controls">
+                <button id="start-btn" class="btn btn-primary">Start Game</button>
+                <button id="pause-btn" class="btn btn-secondary">Pause</button>
+                <button id="reset-btn" class="btn btn-danger">Reset</button>
+            </div>
+            
+            <div class="game-info">
+                <div class="instructions">
+                    <h3>How to Play:</h3>
+                    <ul>
+                        <li>Use arrow keys or WASD to control the snake</li>
+                        <li>Eat the red food to grow and increase score</li>
+                        <li>Avoid hitting walls or yourself</li>
+                        <li>Try to beat your high score!</li>
+                    </ul>
+                </div>
+                
+                <div class="game-status" id="game-status">
+                    Press "Start Game" to begin
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
